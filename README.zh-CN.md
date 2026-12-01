@@ -56,3 +56,14 @@ VRCPA 新增 0 个同步参数，使用 7 个本地浮点参数。
 
 - Modular Avatar
 - VirtualLens2
+
+## 实测运行环境
+
+- **OS**：Windows 11（macOS 无法使用 Spout，因此不支持推流画面传输）
+- **内存**：16GB
+- **显卡**：GeForce RTX 4080 SUPER
+- **VRChat SDK - Avatars/Base**：3.10.6
+- **Modular Avatar**：1.19.0
+- **VirtualLens2**：v2.12.4
+
+无法保证在其他环境下的正常运行，但如果遇到任何问题，欢迎随时反馈给我们。

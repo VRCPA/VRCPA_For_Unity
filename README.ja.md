@@ -56,3 +56,14 @@ VRCPA が追加する同期パラメーターは 0 個で、ローカルの floa
 
 - Modular Avatar
 - VirtualLens2
+
+## 動作確認環境
+
+- **OS**: Windows 11（macOS は Spout が使えないため、配信画面のストリーミングはできません）
+- **Memory**: 16GB
+- **Graphics**: GeForce RTX 4080 SUPER
+- **VRChat SDK - Avatars/Base**: 3.10.6
+- **Modular Avatar**: 1.19.0
+- **VirtualLens2**: v2.12.4
+
+それ以外の環境の動作は保証しませんが、不具合がありましたら教えていただければ嬉しいです。

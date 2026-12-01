@@ -56,3 +56,14 @@ This package supports VirtualLens2.
 
 - Modular Avatar
 - VirtualLens2
+
+## Tested Environment
+
+- **OS**: Windows 11 (Live Cam streaming is not available on macOS because Spout is not supported)
+- **Memory**: 16GB
+- **Graphics**: GeForce RTX 4080 SUPER
+- **VRChat SDK - Avatars/Base**: 3.10.6
+- **Modular Avatar**: 1.19.0
+- **VirtualLens2**: v2.12.4
+
+Operation is not guaranteed in other environments, but please let us know if you encounter any issues.
