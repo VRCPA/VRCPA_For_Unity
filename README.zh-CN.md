@@ -15,15 +15,18 @@
 
 ![6](image_for_readme/6.png)
 
-1. 在 Project 窗口的 `Assets/VRCPA` 中找到 `VRCPA` 预制体，在 Hierarchy 中将其设为 Avatar 根对象的直接子对象（示例使用的Avatar名称为Plum_kisekae）。
+2. 在 Project 窗口的 `Assets/VRCPA` 中按需选择以下两个预制体之一，在 Hierarchy 中将其设为 Avatar 根对象的直接子对象（示例使用的 Avatar 名称为 `Plum_kisekae`）：
+
+   - **`VRCPA.prefab`**（**0 个同步参数**）：纯本地轻量版，不含远程指示标，适合面捕等同步参数非常吃紧的模型。
+   - **`VRCPA_Marker.prefab`**（**24 bits 同步参数**）：在镜头位置自带极简取景框与 `PA · VL2` 远程指示标，方便其他玩家拍照时明确看镜头位置；采用 7-bit 近景加密分段同步（±2m 核心拍照区内步进约 5.3 cm），同时保持本地机位 100% 纯本地全精度；对本地视野、所有镜子及 VRChat 内置相机均完全不可见。
 
    ![Project 窗口中的 VRCPA 预制体](image_for_readme/1.png)
 
    ![Hierarchy 中作为 Avatar 直接子对象的 VRCPA](image_for_readme/2.png)
 
-2. 在 Hierarchy 中选中 `VRCPA`，然后在 Inspector 中点击 **自动检测**。
+3. 在 Hierarchy 中选中 `VRCPA`（或 `VRCPA_Marker`），然后在 Inspector 中点击 **自动检测**。
 
-3. **VirtualLens2 对象**和**相机位姿 (CameraPOS)** 都填好后，点击 **绑定外部位姿来源**。Inspector 提示 VirtualLens2 已绑定到这个 CameraPOS 时，配置即完成。
+4. **VirtualLens2 对象**和**相机位姿 (CameraPOS)** 都填好后，点击 **绑定外部位姿来源**。Inspector 提示 VirtualLens2 已绑定到这个 CameraPOS 时，配置即完成。
 
    ![7](image_for_readme/7.png)
 
@@ -46,7 +49,10 @@
 
 ## 性能
 
-VRCPA 新增 0 个同步参数，使用 7 个本地浮点参数。
+| 预制体 | 同步参数占用 | 本地参数 | 说明 |
+| --- | --- | --- | --- |
+| `VRCPA.prefab` | **0 bits** | 7 个本地 Float | 纯本地轻量版，无远程指示标 |
+| `VRCPA_Marker.prefab` | **24 bits**（`MarkerX/Y/Z` 7-bit × 3 近景加密分段、`AnchorWorldLock` 2-bit、`Marker` 1-bit） | 6 个本地 Float（`CamX/Y/Z/Yaw/Pitch/Roll`） | 仅 2 三角面 Billboard 指示标；±2m 内步进约 5.3 cm；本地、镜子与 VRChat 相机中均不可见；配合桌面端自动同步与开关 |
 
 ## 支持
 

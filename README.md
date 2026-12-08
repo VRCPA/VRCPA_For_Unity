@@ -15,13 +15,16 @@ This is the Unity subrepository for [VRC Photo Atelier](https://github.com/VRCPA
 
    ![Importing the VRCPA Unity package](image_for_readme/6.png)
 
-2. In the Project window, find the `VRCPA` prefab under `Assets/VRCPA` and place it as a direct child of your avatar’s root object in the Hierarchy (the example avatar is named `Plum_kisekae`).
+2. In the Project window, go to `Assets/VRCPA` and choose one of the two prefabs, then place it as a direct child of your avatar’s root object in the Hierarchy (the example avatar is named `Plum_kisekae`):
+
+   - **`VRCPA.prefab`** *(0 synced parameters)*: Local-only lightweight version with no remote indicator. Ideal if your synced parameter budget is tight (e.g., face-tracking avatars).
+   - **`VRCPA_Marker.prefab`** *(24 synced bits)*: Includes a minimalist remote camera viewfinder indicator (`PA · VL2`) at the lens position so other players know where to look when taking photos. Uses near-field high-precision 7-bit sync (`~5.3 cm` step within ±2 m) while keeping local camera pose 100% local-only. The marker is hidden locally, in all mirrors, and in VRChat built-in cameras.
 
    ![VRCPA prefab in the Project window](image_for_readme/1.png)
 
    ![VRCPA placed directly under the avatar in the Hierarchy](image_for_readme/2.png)
 
-3. Select `VRCPA` in the Hierarchy and click **Auto Detect** in the Inspector.
+3. Select `VRCPA` (or `VRCPA_Marker`) in the Hierarchy and click **Auto Detect** in the Inspector.
 
 4. Once **VirtualLens2 Object** and **CameraPOS** are filled in, click **Bind External Pose Source**. Setup is complete when the Inspector confirms that VirtualLens2 is bound to this CameraPOS.
 
@@ -46,7 +49,10 @@ Binding only updates VirtualLens2’s **External Pose Source**, setting it to VR
 
 ## Performance
 
-VRCPA adds 0 synced parameters and uses 7 local float parameters.
+| Prefab | Synced Parameters | Local Parameters | Notes |
+| --- | --- | --- | --- |
+| `VRCPA.prefab` | **0 bits** | 7 local floats | Lightweight, no remote indicator |
+| `VRCPA_Marker.prefab` | **24 bits** (`MarkerX/Y/Z` 7-bit × 3 piecewise near-field, `AnchorWorldLock` 2-bit, `Marker` 1-bit) | 6 local floats (`CamX/Y/Z/Yaw/Pitch/Roll`) | 2-triangle billboard HUD marker; ~5.3 cm precision within ±2 m; hidden locally, in mirrors, and in VRChat cameras; auto-toggles with VRC Photo Atelier |
 
 ## Support
 
